@@ -2,16 +2,42 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="Page not found — Shopyos">
-  <section class="page-hero min-h-[55vh]">
-    <div class="mx-auto flex w-[min(900px,calc(100%-40px))] flex-col justify-center">
-      <p class="eyebrow">404 · Page not found</p>
-      <h1 class="mt-4 max-w-3xl text-5xl font-extrabold tracking-tight text-navy md:text-7xl">We can’t find that page.</h1>
-      <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted">The link may be old or the address may be mistyped. Choose a path back into Shopyos.</p>
-      <div class="mt-8 flex flex-wrap gap-4">
-        <a class="btn" href="/">Back to Shopyos home</a>
-        <a class="btn-dark" href="/buyers">Explore shopping</a>
+<BaseLayout title="Page not found — Shopyos" description="This Shopyos page could not be found. Head back home or explore shopping.">
+  <section class="page-hero flex min-h-[calc(100svh-10rem)] items-center py-10 sm:py-14">
+    <div class="mx-auto grid w-[min(1120px,calc(100%-32px))] items-center gap-8 sm:w-[min(1120px,calc(100%-40px))] md:grid-cols-[1.05fr_.95fr] md:gap-12 lg:gap-20">
+      <div class="order-2 md:order-1">
+        <p class="text-sm font-extrabold uppercase tracking-[.16em] text-[#558d0b]">404 · Page not found</p>
+        <h1 class="mt-4 max-w-xl text-4xl font-extrabold tracking-tight text-navy sm:text-5xl lg:text-6xl">Looks like this page took a wrong turn.</h1>
+        <p class="mt-5 max-w-lg text-lg leading-relaxed text-muted">The link may be old, or the address may have a typo. Let’s get you back to something useful.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a class="btn" href="/">Back to Shopyos home</a>
+          <a class="btn-dark" href="/buyers">Explore shopping</a>
+        </div>
+      </div>
+      <div class="order-1 mx-auto w-full max-w-[470px] md:order-2" aria-hidden="true">
+        <div id="not-found-animation" class="aspect-[950/847] w-full"></div>
       </div>
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  import lottie from 'lottie-web';
+
+  const container = document.querySelector('#not-found-animation');
+
+  if (container) {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const animation = lottie.loadAnimation({
+      container,
+      renderer: 'svg',
+      loop: !prefersReducedMotion,
+      autoplay: !prefersReducedMotion,
+      path: '/shopyos-404.json',
+    });
+
+    if (prefersReducedMotion) {
+      animation.addEventListener('DOMLoaded', () => animation.goToAndStop(0, true));
+    }
+  }
+</script>

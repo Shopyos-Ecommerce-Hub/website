@@ -8,13 +8,14 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "@astrojs/react": "^7.1.9",
-    "@astrojs/sitemap": "^3.7.4",
+    "@astrojs/react": "^7.1.11",
+    "@astrojs/sitemap": "^3.7.8",
     "@remixicon/react": "^4.9.0",
     "@tailwindcss/vite": "^4.3.3",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.0.0",
-    "astro": "^7.3.2",
+    "astro": "^7.5.3",
+    "lottie-web": "^5.13.0",
     "react": "^19.3.1",
     "react-aria-components": "^1.17.0",
     "react-dom": "^19.3.1",
